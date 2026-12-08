@@ -50,6 +50,7 @@ RUNNER_FOR = {
     "menu.js": "menu_sections.mjs",
     "buckets.js": "buckets_navigation.mjs",
     "drawer.js": "drawer.mjs",
+    "tile.js": "tile.mjs",
     "entrytext.js": "entrytext.mjs",
     "expand.js": "expander.mjs",
     "help.js": "help_tip.mjs",

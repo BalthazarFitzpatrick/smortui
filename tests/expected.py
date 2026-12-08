@@ -19,4 +19,5 @@ EXPECTED = {
     "segments.js",
     "disclosure.js",
     "aside.js",
+    "tile.js",
 }

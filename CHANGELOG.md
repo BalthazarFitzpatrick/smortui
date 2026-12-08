@@ -6,6 +6,7 @@ refactors, docs and tests are in `git log`.
 
 ## unreleased
 
+- `tile.js`: `makeTileTree()`, a split tree where each new tile halves the focused one (side by side, then stacked, alternating with depth), with direction focus, move, resize, even, zoom, jump, snapshot and restore; `makeTiles(container, {prefix, step, onFocus, onAdd, onClose, onChange})` mounts it, placing host elements by percent as `.tile` and taking layout keys only after the prefix chord (default ctrl+`;`). `.tiles`, `.tile`, `.tile-focused`, `.tiles-armed` in base.css
 - `Menu`: kept open panels inside the viewport after content growth and window resize, with scrolling lists and visible footer buttons
 
 - `.toggle.adds.on` and `.toggle.removes.on`: a selected verb button fills like its hover (lichen with dark text, stone red with cream text). before, a selected `.adds` showed lichen text on the near-white `.on` fill, about 1.1:1 contrast
