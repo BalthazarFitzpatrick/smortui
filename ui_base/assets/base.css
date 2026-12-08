@@ -1193,3 +1193,19 @@ textarea.text-field {
 .chart-tooltip-head { grid-column: 1 / -1; color: var(--text-dim); margin-bottom: 2px; }
 .chart-tooltip-swatch { display: inline-block; width: 8px; height: 8px; }
 .chart-tooltip-value { color: var(--cream); text-align: right; }
+
+/* ---- tile.js: tiles that halve, placed by percent inside a positioned container ----
+   the gap is each tile's own inset, so two neighbours show one gap between them, not two */
+.tiles { position: relative; overflow: hidden; }
+.tile {
+  position: absolute;
+  box-sizing: border-box;
+  padding: calc(var(--gap) / 2);
+  transition: left var(--motion-duration) var(--motion-ease), top var(--motion-duration) var(--motion-ease),
+    width var(--motion-duration) var(--motion-ease), height var(--motion-duration) var(--motion-ease);
+}
+.tile > * { height: 100%; border: var(--row-border-width) solid var(--grey-border); box-sizing: border-box; }
+.tile.tile-focused > * { border-color: var(--cream); }
+/* the prefix is armed: the next key is a layout command, not typing */
+.tiles.tiles-armed .tile.tile-focused > * { border-color: var(--attention); }
+@media (prefers-reduced-motion: reduce) { .tile { transition: none; } }

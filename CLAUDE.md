@@ -426,6 +426,29 @@ nothing behind; `destroy()` hides and removes it. it hides itself when the ancho
 from its own focus (or hover) handler and `hide` on blur. no persistence, no arrow pointing at the
 row, no stacking of several asides, no dismissal of its own.
 
+## `tile.js`
+
+```js
+makeTileTree({minRatio = 0.15})
+  .add(id) .remove(id) .rects() -> Map(id -> {x, y, w, h} as 0..1 fractions)
+  .focus('left'|'right'|'up'|'down'|id) .move(dir) .resize(step) .even() .zoom() .jump(n)
+  .snapshot() .restore(state) .leaves() .focused() .zoomed()
+makeTiles(container, {prefix = {code: 'Semicolon', ctrl: true}, step = 0.05,
+                      onFocus, onAdd, onClose, onChange})
+  .add(id, el) .remove(id) .focus(dirOrId) .restore(state) .render() .armed() .destroy()
+```
+
+**Halving, not a grid.** each `add` splits the focused tile in half: side by side at even depth,
+stacked at odd depth. `remove` gives the space to the sibling. ratios clamp to `minRatio`.
+
+**Keys only after the prefix.** a tile's content keeps every key; the chord arms exactly one
+command, read on `event.code`: arrows focus, shift+arrows move, `=` evens, `+` (shift+`=`) grows,
+`-` shrinks, `z` zooms, `1`-`9` jump, `n` calls `onAdd`, `x` calls `onClose`. the listener is on
+`document` in the capture phase, so it sees the chord before a focused terminal does.
+
+**The host owns the tiles.** `onAdd` and `onClose` only ask; the host builds the element and calls
+`add`, or agrees and calls `remove`. nothing is saved: `onChange(snapshot)` hands the tree over.
+
 ## `base.css`
 
 six rules carry the look. override by redefining tokens, never by fighting the rules.
