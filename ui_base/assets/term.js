@@ -49,6 +49,8 @@ function makeTerminal(container, {
   FitAddon = globalThis.FitAddon && globalThis.FitAddon.FitAddon,
   WebSocket = globalThis.WebSocket,
   ResizeObserver = globalThis.ResizeObserver,
+  // a tile's resize animates, so the far end hears only the size it settles on
+  resizeDelay = 120,
 } = {}) {
   if (!Terminal || !FitAddon) throw new Error('term.js needs xterm.js and xterm-fit.js loaded first');
   container.classList.add('term');
@@ -66,6 +68,12 @@ function makeTerminal(container, {
     if (socket.readyState === 1) {
       socket.send(JSON.stringify({type: 'resize', cols: term.cols, rows: term.rows}));
     }
+  };
+  let settle = null;
+  const sendSizeSettled = () => {
+    if (!resizeDelay) { sendSize(); return; }
+    clearTimeout(settle);
+    settle = setTimeout(sendSize, resizeDelay);
   };
   const refit = () => {
     try { fit.fit(); } catch (err) { /* a hidden container has no size to fit */ }
@@ -98,7 +106,7 @@ function makeTerminal(container, {
       if (socket.readyState !== 1) return;
       socket.send(Uint8Array.from(data, (c) => c.charCodeAt(0) & 0xff));
     }),
-    term.onResize(sendSize),
+    term.onResize(sendSizeSettled),
   ];
   const observer = ResizeObserver ? new ResizeObserver(refit) : null;
   if (observer) observer.observe(container);
@@ -110,6 +118,7 @@ function makeTerminal(container, {
     open: () => !closed,
     destroy() {
       if (observer) observer.disconnect();
+      clearTimeout(settle);
       subs.forEach((sub) => sub.dispose());
       closed = true;
       socket.close();

@@ -65,7 +65,7 @@ let opened = 0;
 const closes = [];
 const pane = makeTerminal(box, {
   url: 'ws://host/x', Terminal: FakeTerminal, FitAddon: FakeFit, WebSocket: FakeSocket,
-  ResizeObserver: FakeObserver, onOpen: () => opened++, onClose: (code) => closes.push(code),
+  ResizeObserver: FakeObserver, resizeDelay: 10, onOpen: () => opened++, onClose: (code) => closes.push(code),
 });
 const term = FakeTerminal.last;
 const socket = FakeSocket.last;
@@ -93,9 +93,14 @@ assert.deepEqual(Array.from(socket.sent[2]), [0xc3, 0xa9]);
 term.onBinary.emit('\x1b[M !!');
 assert.deepEqual(Array.from(socket.sent[3]), [27, 91, 77, 32, 33, 33]);
 
-// ---- a size change from the terminal is reported, a box resize refits
+// ---- a size change is reported once it settles: a burst of them sends only the last
+const sentBefore = socket.sent.length;
+term.cols = 90; term.onResize.emit({cols: 90, rows: 24});
 term.cols = 100; term.rows = 30;
 term.onResize.emit({cols: 100, rows: 30});
+assert.equal(socket.sent.length, sentBefore, 'nothing sent while the size is still moving');
+await new Promise((resolve) => setTimeout(resolve, 30));
+assert.equal(socket.sent.length, sentBefore + 1);
 assert.deepEqual(JSON.parse(socket.sent[4]), {type: 'resize', cols: 100, rows: 30});
 FakeObserver.last.fn();
 assert.equal(term.cols, 120, 'the observer refits the terminal to its box');
