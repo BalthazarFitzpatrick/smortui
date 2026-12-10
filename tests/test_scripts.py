@@ -63,6 +63,10 @@ RUNNER_FOR = {
     "segments.js": "segments.mjs",
     "disclosure.js": "disclosure.mjs",
     "aside.js": "aside.mjs",
+    "term.js": "term.mjs",
+    # vendored from upstream, which tests them; term.mjs stands fakes in for both
+    "xterm.js": None,
+    "xterm-fit.js": None,
 }
 
 

@@ -449,6 +449,35 @@ command, read on `event.code`: arrows focus, shift+arrows move, `=` evens, `+` (
 **The host owns the tiles.** `onAdd` and `onClose` only ask; the host builds the element and calls
 `add`, or agrees and calls `remove`. nothing is saved: `onChange(snapshot)` hands the tree over.
 
+## `term.js`
+
+```html
+<link rel="stylesheet" href="/ui/xterm.css">   <!-- after base.css -->
+<script src="/ui/xterm.js"></script>           <!-- vendored xterm.js 6.0.0, global Terminal -->
+<script src="/ui/xterm-fit.js"></script>       <!-- its fit addon, global FitAddon -->
+<script src="/ui/term.js"></script>
+```
+
+```js
+makeTerminal(container, {url, fontSize = 13, fontFamily, onOpen, onClose, theme})
+  .term .focus() .fit() .open() .destroy()
+terminalTheme(read?) -> xterm theme from base.css tokens
+```
+
+**One socket per pane.** binary messages are terminal bytes both ways. text messages are json:
+the pane sends `{"type": "resize", "cols", "rows"}` when it opens and whenever its size changes,
+the host may send `{"type": "exit", "code"}`, which writes `[exited n]`, adds `.term-closed` and
+calls `onClose(code)`. a socket that drops without one calls `onClose(null)`.
+
+**It takes no keys of its own.** every key goes to the far end. tile.js's prefix chord still works,
+because it listens on `document` in the capture phase and stops the event before xterm sees it.
+
+**Sizing follows the box.** a `ResizeObserver` refits the terminal whenever the container changes,
+so a tile resize, zoom or even reaches the far end as one resize message.
+the fit addon reads the container's computed height and width and subtracts only the terminal's
+own padding, so the container carries no border or padding: inside a tile, mount it one level
+below the framed element (`.tile > div > .term`), never as the frame itself.
+
 ## `base.css`
 
 six rules carry the look. override by redefining tokens, never by fighting the rules.
