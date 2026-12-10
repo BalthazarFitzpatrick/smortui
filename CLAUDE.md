@@ -474,6 +474,9 @@ because it listens on `document` in the capture phase and stops the event before
 
 **Sizing follows the box.** a `ResizeObserver` refits the terminal whenever the container changes,
 so a tile resize, zoom or even reaches the far end as one resize message.
+the fit addon reads the container's computed height and width and subtracts only the terminal's
+own padding, so the container carries no border or padding: inside a tile, mount it one level
+below the framed element (`.tile > div > .term`), never as the frame itself.
 
 ## `base.css`
 
