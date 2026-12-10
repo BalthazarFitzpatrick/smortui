@@ -1211,7 +1211,9 @@ textarea.text-field {
 @media (prefers-reduced-motion: reduce) { .tile { transition: none; } }
 
 /* ---- term.js: a terminal pane; xterm.css (linked after base.css) draws the inside ----
-   the pane takes its tile's whole box, and dims once the far end has gone */
-.term { height: 100%; background: var(--bg); padding: 4px 6px; box-sizing: border-box; overflow: hidden; }
+   the pane takes its tile's whole box, and dims once the far end has gone. the inset sits on
+   .xterm, not the pane: the fit addon subtracts the terminal's own padding, not its parent's */
+.term { height: 100%; background: var(--bg); box-sizing: border-box; overflow: hidden; }
+.term .xterm { height: 100%; padding: 4px 6px; box-sizing: border-box; }
 .term.term-closed { opacity: 0.55; }
 .term .xterm-viewport { scrollbar-color: var(--grey-border) transparent; }
