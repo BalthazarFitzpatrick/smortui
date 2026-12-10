@@ -473,7 +473,8 @@ calls `onClose(code)`. a socket that drops without one calls `onClose(null)`.
 because it listens on `document` in the capture phase and stops the event before xterm sees it.
 
 **Sizing follows the box.** a `ResizeObserver` refits the terminal whenever the container changes,
-so a tile resize, zoom or even reaches the far end as one resize message.
+so a tile resize, zoom or even reaches the far end as one resize message: the pane refits every
+frame, but sends the size only once it has held for `resizeDelay` ms (default 120).
 the fit addon reads the container's computed height and width and subtracts only the terminal's
 own padding, so the container carries no border or padding: inside a tile, mount it one level
 below the framed element (`.tile > div > .term`), never as the frame itself.
