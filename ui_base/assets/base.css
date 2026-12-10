@@ -1216,5 +1216,6 @@ textarea.text-field {
 .term { height: 100%; background: var(--bg); box-sizing: border-box; overflow: hidden; }
 .term .xterm { height: 100%; padding: 4px 6px; box-sizing: border-box; }
 .term.term-closed { opacity: 0.55; }
-/* xterm.css paints the viewport black; below the last row that shows as a dark band */
-.term .xterm-viewport { scrollbar-color: var(--grey-border) transparent; background-color: var(--bg); }
+/* xterm.css paints the viewport black; below the last row that shows as a dark band. three
+   classes deep, because xterm.css links after this file with a two-class rule of its own */
+.term .xterm .xterm-viewport { scrollbar-color: var(--grey-border) transparent; background-color: var(--bg); }
