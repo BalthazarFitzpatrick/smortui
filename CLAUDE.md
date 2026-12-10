@@ -479,6 +479,11 @@ the fit addon reads the container's computed height and width and subtracts only
 own padding, so the container carries no border or padding: inside a tile, mount it one level
 below the framed element (`.tile > div > .term`), never as the frame itself.
 
+**The page needs inline styles allowed.** xterm's dom renderer injects `<style>` elements for its
+theme and cell sizes and takes no nonce, so under `style-src 'self'` the theme never applies
+(cursor, colours, selection). the host serves the terminal page with `style-src 'self'
+'unsafe-inline'`; scripts can stay `'self'`.
+
 ## `base.css`
 
 six rules carry the look. override by redefining tokens, never by fighting the rules.
