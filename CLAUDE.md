@@ -53,7 +53,7 @@ order is load-bearing.
 <script src="/ui/menu.js"></script>
 <script src="/ui/shell.js"></script>            <!-- before the script that calls initShell -->
 <!-- each of the rest only if you use it: align.js select.js buckets.js expand.js drawer.js
-     indicate.js help.js entrytext.js pile.js chart.js segments.js disclosure.js aside.js -->
+     indicate.js help.js entrytext.js pile.js chart.js segments.js disclosure.js aside.js floors.js -->
 ```
 
 scripts define globals; there are no modules and no imports. every script is independent of the
@@ -425,6 +425,22 @@ nothing behind; `destroy()` hides and removes it. it hides itself when the ancho
 **what it deliberately does not do.** no content logic and no focus tracking: the host calls `show`
 from its own focus (or hover) handler and `hide` on blur. no persistence, no arrow pointing at the
 row, no stacking of several asides, no dismissal of its own.
+
+## `floors.js`
+
+```js
+makeFloors(container, {onPick})  -> {show(index), setOverview(on), isOverview(), place(), destroy()}
+placeFloors({count, current, width, height, overview}) -> {scale, items: [{x, y, scale}]}
+```
+
+every child of `container` is one full-screen view. `show` slides to it; the others are `inert`. in
+the overview all views are drawn small on top of each other, and a click on one calls `onPick` and
+reaches nothing inside it. call `place()` after adding or removing a view. it takes no keys: the
+host decides what moves between views. put a `.floor-label` in a view for its caption in the overview.
+
+**the side panel is css only.** `.side-panel.side-left` or `.side-right` in a positioned container,
+with a `.side-strip` (holding a `.side-summary` and a `.side-handle` button) and a `.side-body`. the
+host toggles `.side-open` and `.side-current`, and `.side-pair` on the container while both are open.
 
 ## `tile.js`
 

@@ -122,6 +122,7 @@ token with its contrast, and a test fails if a hue arrives without being named i
 | `buckets.js` | `makeBuckets` - side-by-side lists with 2D roving focus |
 | `expand.js` | `makeExpander` - a strip that grows into a centred panel and back |
 | `drawer.js` | `makeDrawer` - a sliver at a screen edge that opens into its half |
+| `floors.js` | `makeFloors`, `placeFloors` - full-screen views stacked on top of each other, with an overview to pick one |
 | `tile.js` | `makeTileTree`, `makeTiles` - tiles that halve as they are added, driven by keys behind one prefix chord |
 | `term.js` | `makeTerminal` - a terminal pane over one websocket, drawn by the vendored xterm.js (`xterm.js`, `xterm-fit.js`, `xterm.css`, `xterm-license.txt`) |
 | `aside.js` | `makeAside`, `placeAside` - a help box beside a floating panel that follows the described row and slides between rows |
