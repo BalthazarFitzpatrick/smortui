@@ -171,13 +171,26 @@
   --ambient-pulse-blur: 16px;
   --ambient-pulse-spread: 3px;
   --ambient-pulse-reach: 4px;
+
+  /* ---- .side-panel: how wide each strip is while it waits, the handle once it is open, and the
+     left one's share when both are open */
+  --side-strip-left: 92px;
+  --side-strip-right: 134px;
+  --side-handle: 34px;
+  --side-share: 34%;
+  --side-ms: 320ms;
+  /* set per view by floors.js */
+  --floor-scale: 1;
+  /* set per .meter by the host */
+  --meter-part: 0%;
+  --meter-ground: color-mix(in srgb, var(--lichen-deep) 45%, var(--bg));
 }
 
 /* reduced motion twice on purpose: the token stops anything reading it, and the .drawer rule holds
    even for a host that restates --motion-duration after this file (source order beats the media
    block); expand.js asks matchMedia itself, so both components agree whatever the host does */
 @media (prefers-reduced-motion: reduce) {
-  :root { --motion-duration: 0ms; }
+  :root { --motion-duration: 0ms; --side-ms: 0ms; }
   .drawer { transition: none; }
 }
 
@@ -1219,3 +1232,78 @@ textarea.text-field {
 /* xterm.css paints the viewport black; below the last row that shows as a dark band. three
    classes deep, because xterm.css links after this file with a two-class rule of its own */
 .term .xterm .xterm-viewport { scrollbar-color: var(--grey-border) transparent; background-color: var(--bg); }
+
+/* ---- .floors: full-screen views on top of each other, placed by floors.js. .floor-label is the
+   caption beside a view, shown only in the overview, where it undoes the view's own scale */
+.floors { position: relative; overflow: clip; }
+.floor {
+  position: absolute; inset: 0; transform-origin: 0 0;
+  transition: transform calc(var(--motion-duration) * 1.9) var(--motion-ease);
+}
+.floor-label {
+  position: absolute; left: 103%; top: 0; height: 100%; width: max-content; display: none;
+  flex-direction: column; justify-content: center; line-height: 1.6;
+  font-size: calc(var(--font-size) / var(--floor-scale));
+}
+.floors-overview .floor-label { display: flex; }
+.floors-overview .floor { cursor: pointer; outline: calc(2px / var(--floor-scale)) solid var(--grey-border); }
+.floors-overview .floor-current { outline: calc(3px / var(--floor-scale)) solid var(--cream); }
+
+/* ---- .side-panel: a panel that waits at one side of its container as a strip and slides over it.
+   the strip holds two things on top of each other: .side-summary while it waits, .side-handle while
+   it is open, and they fade into each other as the panel moves. the host adds .side-open and
+   .side-current (the one that has the focus). both sides can be open: .side-pair on the container
+   shares the width between them.
+   markup: .side-panel.side-left > .side-body + .side-strip, right the other way round */
+.side-panel {
+  position: absolute; top: 10px; bottom: 10px; z-index: 1; display: flex;
+  background: var(--bg); border: 2px solid var(--grey-border);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+  transition: transform var(--side-ms) var(--motion-ease), width var(--side-ms) var(--motion-ease), border-color var(--side-ms);
+}
+.side-left { left: 0; border-left: 0; width: calc(100% - var(--side-strip-right) - 14px); transform: translateX(calc(-100% + var(--side-strip-left))); }
+.side-right { right: 0; border-right: 0; width: calc(100% - var(--side-strip-left) - 14px); transform: translateX(calc(100% - var(--side-strip-right))); }
+.side-open { transform: none; z-index: 2; }
+.side-current { border-color: var(--cream); }
+.side-pair .side-left { width: var(--side-share); }
+.side-pair .side-right { width: calc(100% - var(--side-share) - 8px); }
+/* hidden, not only moved away: what is off screen takes no focus and no search hit */
+.side-body { flex: 1; min-width: 0; overflow: clip; visibility: hidden; transition: visibility 0s var(--side-ms); }
+.side-open .side-body { visibility: visible; transition: none; }
+.side-strip { position: relative; overflow: clip; transition: flex-basis var(--side-ms) var(--motion-ease); }
+.side-left .side-strip { flex: 0 0 calc(var(--side-strip-left) - 2px); border-left: 2px solid var(--grey-border); }
+.side-right .side-strip { flex: 0 0 calc(var(--side-strip-right) - 2px); border-right: 2px solid var(--grey-border); }
+.side-panel.side-open .side-strip { flex-basis: var(--side-handle); }
+.side-summary, .side-handle {
+  position: absolute; top: 0; bottom: 0; left: 0;
+  transition: opacity var(--side-ms) var(--motion-ease), visibility 0s;
+}
+.side-summary {
+  padding: 6px; display: flex; flex-direction: column; gap: 6px; overflow: auto; scrollbar-width: none;
+}
+.side-left .side-summary { width: calc(var(--side-strip-left) - 4px); }
+.side-right .side-summary { width: calc(var(--side-strip-right) - 4px); }
+.side-handle {
+  width: 100%; padding: 8px 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.side-open .side-summary, .side-panel:not(.side-open) .side-handle {
+  opacity: 0; visibility: hidden;
+  transition: opacity var(--side-ms) var(--motion-ease), visibility 0s var(--side-ms);
+}
+
+/* ---- .name-tag: who said it, dark on solid cream, so a name stands out of running text */
+.name-tag {
+  display: inline-block; padding: 0 7px; line-height: 1.45; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; vertical-align: bottom;
+  background: var(--accent-on); color: var(--accent-on-text);
+}
+
+/* ---- .meter: a framed word whose ground fills up to --meter-part (a percentage). the ground is
+   dark in all three tones, so the word on it stays readable at any fill */
+.meter {
+  border: 2px solid var(--grey-border); padding: 1px 6px; white-space: nowrap;
+  background: linear-gradient(90deg, var(--meter-ground) var(--meter-part), transparent 0);
+}
+.meter.warn { --meter-ground: color-mix(in srgb, var(--vanilla) 32%, var(--bg)); }
+.meter.attention { --meter-ground: color-mix(in srgb, var(--stone-red) 70%, var(--bg)); }

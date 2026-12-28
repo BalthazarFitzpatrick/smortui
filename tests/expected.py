@@ -20,6 +20,7 @@ EXPECTED = {
     "disclosure.js",
     "aside.js",
     "tile.js",
+    "floors.js",
     "term.js",
     # vendored: xterm.js 6.0.0 and its fit addon, with their license
     "xterm.js",
