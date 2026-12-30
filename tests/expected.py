@@ -16,6 +16,7 @@ EXPECTED = {
     "entrytext.js",
     "pile.js",
     "stack.js",
+    "richtext.js",
     "chart.js",
     "segments.js",
     "disclosure.js",

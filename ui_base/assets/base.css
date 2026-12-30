@@ -1329,3 +1329,25 @@ textarea.text-field {
 }
 .meter.warn { --meter-ground: color-mix(in srgb, var(--vanilla) 32%, var(--bg)); }
 .meter.attention { --meter-ground: color-mix(in srgb, var(--stone-red) 70%, var(--bg)); }
+
+/* ---- .rich: what richtext.js returns. it flows on from a name before it, so the first paragraph
+   is inline; line breaks and spaces are the writer's own */
+.rich, .rich > p:first-child, .rich-task + p { display: inline; }
+.rich p, .rich li, .rich-head { white-space: pre-wrap; }
+.rich p, .rich ul, .rich ol, .rich pre, .rich blockquote, .rich-wide, .rich-head { margin: var(--gap) 0 0; }
+.rich ul, .rich ol { padding-left: 26px; }
+.rich li > p:first-child, .rich li > ul, .rich li > ol, .rich blockquote > :first-child { margin-top: 0; }
+.rich li.task { list-style: none; }
+.rich hr { margin: var(--inset) 0; }
+.rich-head, .rich strong, .rich th { font-weight: 700; color: var(--cream); }
+.rich-head { margin-top: var(--inset); }
+.rich code { font: inherit; background: var(--panel-row); color: var(--cream); padding: 0 4px; }
+.rich pre { background: var(--panel-row); border: 2px solid var(--grey-border); padding: var(--gap) var(--inset-x); overflow-x: auto; white-space: pre; }
+.rich pre code { background: none; color: inherit; padding: 0; }
+.rich blockquote { border-left: 4px solid var(--grey-border); padding-left: 10px; color: var(--text-dim); }
+.rich-wide { overflow-x: auto; }
+.rich table { border-collapse: collapse; }
+/* a long word may break, but never squeezes a column down to one letter */
+.rich th, .rich td { border: 2px solid var(--grey-border); padding: 3px 10px; text-align: left; vertical-align: top; white-space: pre-wrap; overflow-wrap: break-word; }
+.rich th { background: var(--panel-row); }
+.rich .mid { text-align: center; } .rich .end { text-align: right; }

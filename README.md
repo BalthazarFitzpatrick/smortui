@@ -133,6 +133,7 @@ token with its contrast, and a test fails if a hue arrives without being named i
 | `entrytext.js` | `deriveEntryHeader`, `splitEntryParagraphs` - header derivation and small-paragraph splitting for a log-like feed entry |
 | `pile.js` | `computeColumnFit`, `computeColumnLayout`, `placeGroup`, `foldFrames`, `pileLayerJitter` - the spread/fan/pile geometry and the fold, all pure |
 | `stack.js` | `makeStack` - draws a column with pile.js: spread, overlapping or between two piles, with its motion. after pile.js |
+| `richtext.js` | `richText` - markdown to safe html: tables, lists, code, headings, quotes, links |
 | `segments.js` | `makeSegments` - a segmented control: shared borders, one lit, picks the host confirms, unavailable and auto segments |
 | `disclosure.js` | `makeDisclosure`, `makeDisclosureGroup` - accordion items with a closed-state summary and count badge |
 | `chart.js` | `timeChart` - an svg time-series chart: lines with optional per-series `color` and `opacity`, an uncertainty band, markers, hover readout |

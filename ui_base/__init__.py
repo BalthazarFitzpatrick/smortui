@@ -35,6 +35,7 @@ shell.js before the script that calls initShell:
     <script src="/ui/entrytext.js"></script> <!-- only if you need header/paragraph text helpers -->
     <script src="/ui/pile.js"></script>      <!-- only if you need the pile/fan geometry -->
     <script src="/ui/stack.js"></script>     <!-- only if you want it drawn too; after pile.js -->
+    <script src="/ui/richtext.js"></script>  <!-- only if you show markdown -->
     <script src="/ui/chart.js"></script>     <!-- only if you need the time-series chart -->
     <script src="/ui/segments.js"></script> <!-- only if you need a segmented control -->
     <script src="/ui/disclosure.js"></script> <!-- only if you need accordion items -->
