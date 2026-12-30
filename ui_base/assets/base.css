@@ -146,6 +146,7 @@
   --stack-peek: 60px;
   --pile-gap-above: 5px;  /* a pile's extra space past the shared row gap, above */
   --pile-gap-below: 5px;  /* and below - 15px in total */
+  --shade-room: 24px;     /* above a cut column, for its first row's shade */
   /* the flat lift under a pile's layers. a card may carry a richer shadow of its own; a layer is an
      edge, and an edge only needs to sit off the one beneath it */
   --shadow-lift: 0 2px 5px rgba(0, 0, 0, 0.35);
@@ -677,6 +678,27 @@ body:has(.focus-glow:focus, .focus-glow-within:focus-within) .focus-marker { opa
 @media (prefers-reduced-motion: reduce) {
   .row-enter { animation: none; }
 }
+
+/* ---- stack-rows: the column stack.js draws ----------------------------------------------------
+   every row's height and overlap land inline. z-index 0 makes each row its own stacking context, so
+   its shade paints over the row it covers and never over its own row or a later one. */
+.stack-rows { position: relative; z-index: 0; display: flex; flex-direction: column; gap: var(--card-gap); }
+.stack-row { position: relative; z-index: 0; flex: 0 0 auto; box-sizing: border-box; box-shadow: none; }
+.stack-shade { position: absolute; z-index: -1; max-width: none; pointer-events: none; }
+/* what runs past the room is cut, with no scrollbar: up and down only, so a pile's turned layers
+   still show at the sides. the padding makes room for the first row's shade above the cut, the
+   margin takes it back; it lies over what is above, so only the rows take clicks */
+.stack-rows.stack-tight {
+  overflow-x: visible; overflow-y: clip; box-sizing: content-box;
+  padding-top: var(--shade-room); margin-top: calc(-1 * var(--shade-room));
+  pointer-events: none;
+}
+.stack-tight > * { pointer-events: auto; }
+.stack-tight > .row-ghost { pointer-events: none; }
+/* focus reached the last row: the rows hold on to the bottom, and the first ones are cut instead */
+.stack-rows.stack-bottom { justify-content: flex-end; clip-path: inset(var(--shade-room) -40px 0 -40px); }
+.stack-bottom > .stack-row:last-child { transform-origin: 50% 100%; }
+.stack-rows.stack-scrolls { overflow-x: hidden; overflow-y: auto; padding-right: 4px; }
 
 /* one frame with an underline for the active tab
    the frame fits inside one row so the bar matches adjacent controls */
