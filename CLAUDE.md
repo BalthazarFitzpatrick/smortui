@@ -53,7 +53,8 @@ order is load-bearing.
 <script src="/ui/menu.js"></script>
 <script src="/ui/shell.js"></script>            <!-- before the script that calls initShell -->
 <!-- each of the rest only if you use it: align.js select.js buckets.js expand.js drawer.js
-     indicate.js help.js entrytext.js pile.js chart.js segments.js disclosure.js aside.js floors.js stack.js (after pile.js) -->
+     indicate.js help.js entrytext.js pile.js chart.js segments.js disclosure.js aside.js floors.js stack.js (after pile.js)
+     richtext.js -->
 ```
 
 scripts define globals; there are no modules and no imports. every script is independent of the
@@ -457,6 +458,16 @@ measured by the host.
 
 **The host owns focus.** a draw replaces the rows, so focus the row again afterwards. a row on its way
 into a pile is a `.row-ghost`: its data attributes are stripped so a lookup never finds it.
+
+## `richtext.js`
+
+```js
+element.innerHTML = richText(markdown)   // element has the class `rich`
+```
+
+pure, no dom. for text the host did not write: everything is escaped, html shows as text, only http,
+https and mailto become links. `.rich` is inline up to its first paragraph, so it can follow a name on
+the same line. wide tables and code scroll by themselves.
 
 ## `tile.js`
 

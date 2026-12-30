@@ -58,6 +58,7 @@ RUNNER_FOR = {
     "indicate.js": "focus_marker.mjs",
     "pile.js": "pile_layout.mjs",
     "stack.js": "stack_column.mjs",
+    "richtext.js": "rich_text.mjs",
     "select.js": "listeners.mjs",  # teardown only; the gestures need a real pointer
     "shell.js": "shell_tabs.mjs",
     "align.js": "aligner.mjs",

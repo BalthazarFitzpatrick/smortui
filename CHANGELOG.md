@@ -6,6 +6,7 @@ refactors, docs and tests are in `git log`.
 
 ## unreleased
 
+- `richtext.js`: `richText(text)` turns markdown into safe html: tables, lists, code, headings, quotes, links. `.rich` in base.css
 - `stack.js`: `makeStack(rows, {face, sign, edge, label, count, onPile, onRest})` draws a column with pile.js: spread, overlapping, or between two piles, with the fold and slide motion and a shade under each row. `draw({items, focus, height, open, animate})`, `regime()`. `.stack-rows`, `.stack-row`, `.stack-shade` in base.css
 - `floors.js`: `makeFloors(container, {onPick})`, full-screen views stacked on top of each other: `show(index)`, `setOverview(on)`, `isOverview()`, `place()`, `destroy()`. `placeFloors` is the pure geometry. `.floors`, `.floor`, `.floor-label` in base.css
 - `.side-panel`: a panel that waits at a side of its container as a strip and slides over it, css only. its `.side-summary` and `.side-handle` fade into each other as it moves; `.side-pair` shares the width when both sides are open. tokens `--side-*`
