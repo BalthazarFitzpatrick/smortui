@@ -53,7 +53,7 @@ order is load-bearing.
 <script src="/ui/menu.js"></script>
 <script src="/ui/shell.js"></script>            <!-- before the script that calls initShell -->
 <!-- each of the rest only if you use it: align.js select.js buckets.js expand.js drawer.js
-     indicate.js help.js entrytext.js pile.js chart.js segments.js disclosure.js aside.js floors.js -->
+     indicate.js help.js entrytext.js pile.js chart.js segments.js disclosure.js aside.js floors.js stack.js (after pile.js) -->
 ```
 
 scripts define globals; there are no modules and no imports. every script is independent of the
@@ -441,6 +441,22 @@ host decides what moves between views. put a `.floor-label` in a view for its ca
 **the side panel is css only.** `.side-panel.side-left` or `.side-right` in a positioned container,
 with a `.side-strip` (holding a `.side-summary` and a `.side-handle` button) and a `.side-body`. the
 host toggles `.side-open` and `.side-current`, and `.side-pair` on the container while both are open.
+
+## `stack.js`
+
+```js
+const stack = makeStack(rowsElement, {face, sign, edge, label, count, onPile, onRest})
+stack.draw({items, focus, height, open, animate}) -> bool   // false when nothing changed
+stack.regime() -> 1 | 2 | 3                                 // fits, overlaps, needs piles
+```
+
+needs `pile.js` loaded first. `items` are plain objects with a unique string `id`; `face(item)` returns a
+new element per draw and `sign(item)` a string that changes whenever that element would. `focus` is an
+index or null: the focused row is drawn whole and the group follows it. `height` is the room in px,
+measured by the host.
+
+**The host owns focus.** a draw replaces the rows, so focus the row again afterwards. a row on its way
+into a pile is a `.row-ghost`: its data attributes are stripped so a lookup never finds it.
 
 ## `tile.js`
 
